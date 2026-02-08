@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Chocolate Day My Cute Madam Jii ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #4b1f0e, #7a3b1a);
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .container {
+        padding: 20px;
+        animation: fadeIn 2s ease;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+        color: #ffb6c1;
+        animation: glow 2s infinite alternate;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+        margin-top: 8px;
+        color: #ffd1dc;
+    }
+
+    .heart {
+        font-size: 60px;
+        margin: 15px 0;
+        animation: beat 1s infinite;
+    }
+
+    .quote {
+        font-size: 1.15rem;
+        margin: 15px auto;
+        max-width: 90%;
+    }
+
+    .typing {
+        font-size: 1.6rem;
+        color: #fff0f5;
+        margin-top: 15px;
+        min-height: 40px;
+        letter-spacing: 2px;
+    }
+
+    button {
+        margin-top: 12px;
+        padding: 12px 22px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 25px;
+        background: #ff7aa2;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 0 15px rgba(255,122,162,0.6);
+    }
+
+    .surprise {
+        display: none;
+        margin-top: 20px;
+        font-size: 1.2rem;
+        animation: fadeIn 1.5s ease;
+    }
+
+    .signature {
+        margin-top: 25px;
+        font-size: 1rem;
+        color: #ffdbe7;
+        opacity: 0.9;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #ff7aa2; }
+        to { text-shadow: 0 0 25px #ffdbe7; }
+    }
+
+    @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Rose petals */
+    .petal {
+        position: absolute;
+        top: -10px;
+        font-size: 22px;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(-10vh) rotate(0deg); }
+        to { transform: translateY(110vh) rotate(360deg); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Chocolate Day 🍫</h1>
+    <h2>My Cute Madam Jii 💕</h2>
+
+    <div class="heart">❤️</div>
+
+    <p class="quote" id="quote"></p>
+
+    <div class="typing" id="typing"></div>
+
+    <button onclick="playMusic()">🎵 Play Music</button><br>
+    <button onclick="showSurprise()">🎁 Click for Surprise</button>
+
+    <div class="surprise" id="surprise">
+        You are sweeter than chocolate,  
+        warmer than hugs,  
+        and the reason my heart smiles every day 🍫❤️  
+    </div>
+
+    <div class="signature">
+        — Ifham Abbas <br>
+        #jorukaghulaam 😌❤️
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const quotes = [
+        "You are my favorite kind of sweetness.",
+        "Every chocolate reminds me of your smile.",
+        "Life feels perfect with you, My Cute Madam Jii.",
+        "You melt my heart effortlessly.",
+        "Forever grateful for your love 🍫❤️"
+    ];
+
+    let q = 0;
+    const quoteEl = document.getElementById("quote");
+
+    function changeQuote() {
+        quoteEl.textContent = quotes[q];
+        q = (q + 1) % quotes.length;
+    }
+    changeQuote();
+    setInterval(changeQuote, 4000);
+
+    function playMusic() {
+        document.getElementById("bgMusic").play();
+    }
+
+    function showSurprise() {
+        document.getElementById("surprise").style.display = "block";
+        startTyping();
+    }
+
+    // Typing animation
+    const text = "I LOVE YOU ❤️";
+    let i = 0;
+    function startTyping() {
+        const typingEl = document.getElementById("typing");
+        if (i < text.length) {
+            typingEl.textContent += text.charAt(i);
+            i++;
+            setTimeout(startTyping, 150);
+        }
+    }
+
+    // Rose petals
+    for (let i = 0; i < 30; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        petal.innerHTML = "🌹";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(petal);
+    }
+</script>
+
+</body>
+</html>
